@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de Cartão</title>
+    <style>
+        /* Reset e Configurações Gerais baseadas no Design System */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: sans-serif;
+        }
+
+        body {
+            /* Fundo escuro para destacar os cartões como na imagem */
+            background-color: #0b0b0b; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            gap: 40px;
+            flex-wrap: wrap;
+            padding: 20px;
+        }
+
+        /* Dimensões do Design System: 350x540 */
+        .card {
+            width: 350px;
+            height: 540px;
+            background-color: #ffffff;
+            border-radius: 12px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        /* =========================================
+           ESTILOS DO FORMULÁRIO (ESQUERDA)
+           ========================================= */
+        .form-container {
+            padding: 35px 25px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-title {
+            color: #5842D6; /* Cor do Design System */
+            font-size: 18px;
+            margin-bottom: 25px;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #000;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            font-size: 12px;
+            color: #333;
+            outline: none;
+        }
+
+        .input-group input::placeholder {
+            color: #b3b3b3;
+        }
+
+        .btn-gerar {
+            background-color: #5842D6; /* Cor do Design System */
+            color: #ffffff;
+            border: none;
+            padding: 12px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 12px;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: opacity 0.2s;
+        }
+
+        .btn-gerar:hover {
+            opacity: 0.9;
+        }
+
+        /* Mensagem de Erro com as cores do Design System */
+        .error-msg {
+            background-color: #FDF0F1; 
+            color: #B83030;
+            text-align: center;
+            padding: 10px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: bold;
+            margin-top: 20px;
+            display: none; /* Escondido por padrão */
+        }
+
+        /* =========================================
+           ESTILOS DO CARTÃO PREENCHIDO (DIREITA)
+           ========================================= */
+        .card-header-bg {
+            background-color: #5475EB; /* Cor do Design System */
+            height: 160px;
+            width: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+
+        .card-content {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 0 30px;
+            height: 100%;
+        }
+
+        .avatar {
+            width: 90px;
+            height: 90px;
+            background-color: #d1d1d1; /* Cinza placeholder */
+            border: 4px solid #ffffff;
+            border-radius: 50%;
+            margin-top: 115px; /* Empurra para ficar na divisa da cor azul/branco */
+            margin-bottom: 15px;
+        }
+
+        .student-name {
+            font-size: 22px;
+            font-weight: bold;
+            color: #000;
+            margin-bottom: 5px;
+            text-align: center;
+        }
+
+        .student-age {
+            font-size: 14px;
+            font-weight: bold;
+            color: #c58524; /* Cor do Design System */
+            margin-bottom: 25px;
+        }
+
+        .divider {
+            width: 100%;
+            border-top: 1px solid #f0f0f0;
+            margin: 15px 0;
+        }
+
+        .student-details {
+            width: 100%;
+            font-size: 12px;
+            color: #d3bb6d;
+            line-height: 1.8;
+            margin-top: 5px;
+        }
+
+        .student-details strong {
+            color: #000;
+            font-weight: bold;
+        }
+
+        .student-footer {
+            margin-top: auto;
+            margin-bottom: 30px;
+            font-size: 11px;
+            color: #000;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="form-container">
+            <h2 class="form-title">Preencha os dados</h2>
+
+            <div class="input-group">
+                <label>Nome</label>
+                <input type="text" id="inp_nome" placeholder="Digite seu nome">
+            </div>
+
+            <div class="input-group">
+                <label>Idade</label>
+                <input type="number" id="inp_idade" placeholder="Digite sua idade">
+            </div>
+
+            <div class="input-group">
+                <label>Curso</label>
+                <input type="text" id="inp_curso" placeholder="Digite seu curso">
+            </div>
+
+            <div class="input-group">
+                <label>Cidade</label>
+                <input type="text" id="inp_cidade" placeholder="Digite sua cidade">
+            </div>
+
+            <button class="btn-gerar" onclick="gerarCartao()">Gerar cartão</button>
+
+            <div id="erro_mensagem" class="error-msg">Preencha todos os campos!</div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header-bg"></div>
+        <div class="card-content">
+            <div class="avatar"></div>
+            
+            <div id="res_nome" class="student-name">Nome do Aluno</div>
+            <div id="res_idade" class="student-age">-- anos</div>
+            
+            <div class="divider"></div>
+            
+            <div class="student-details">
+                <p><strong>Curso:</strong> <span id="res_curso">---</span></p>
+                <p><strong>Cidade:</strong> <span id="res_cidade">---</span></p>
+            </div>
+            
+            <div class="divider"></div>
+            
+            <div class="student-footer">
+                Membro desde: <span id="res_data">---</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function gerarCartao() {
+            // Capturando os valores dos inputs
+            let nome = document.getElementById("inp_nome").value;
+            let idade = document.getElementById("inp_idade").value;
+            let curso = document.getElementById("inp_curso").value;
+            let cidade = document.getElementById("inp_cidade").value;
+            
+            let divErro = document.getElementById("erro_mensagem");
+
+            // Validação: se algum campo estiver vazio
+            if(nome === "" || idade === "" || curso === "" || cidade === "") {
+                divErro.style.display = "block"; // Mostra o erro
+            } else {
+                divErro.style.display = "none"; // Esconde o erro
+
+                // Preenchendo o cartão da direita
+                document.getElementById("res_nome").textContent = nome;
+                document.getElementById("res_idade").textContent = idade + " anos";
+                document.getElementById("res_curso").textContent = curso;
+                document.getElementById("res_cidade").textContent = cidade;
+
+                // Definindo a data atual dinamicamente (Ex: Maio de 2026)
+                let dataAtual = new Date();
+                let meses = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"];
+                let mes = meses[dataAtual.getMonth()];
+                let ano = dataAtual.getFullYear();
+                
+                document.getElementById("res_data").textContent = `${mes} de ${ano}`;
+            }
+        }
+    </script>
+</body>
+</html>
